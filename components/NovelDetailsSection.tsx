@@ -69,7 +69,7 @@ export default function NovelDetailsSection() {
       <div className="pointer-events-none absolute inset-0 z-0">
         <div className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-amber-900/15 blur-[120px]" />
         <div className="absolute bottom-0 right-0 w-[20rem] h-[20rem] rounded-full bg-indigo-900/10 blur-[100px]" />
-        <div className="absolute inset-0 bg-[url('/images/POSTER.png')] bg-cover bg-center opacity-[0.04]" />
+        <div className="absolute inset-0 bg-[url('/images/POSTER.png')] bg-cover bg-center opacity-[0.1]" />
       </div>
 
       {/* ── Header ── */}
