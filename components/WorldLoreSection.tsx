@@ -3,32 +3,37 @@
 import { useState, useEffect, useRef } from 'react';
 import { lore } from '@/data/lore';
 
-const themeColors: Record<string, { border: string; glow: string; bg: string, text: string }> = {
+const themeColors: Record<string, { shadow: string, border: string; glow: string; bg: string, text: string }> = {
   origin: {
+    shadow: 'shadow-slate-500',
     border: 'border-slate-600',
     glow: 'text-shadow-slate-300',
     bg: 'bg-gradient-to-r from-slate-700/15 to-transparent',
     text: 'text-slate-500'
   },
   war: {
+    shadow: 'shadow-red-500',
     border: 'border-red-700',
     glow: 'text-shadow-red-700',
     bg: 'bg-gradient-to-r from-red-700/15 to-transparent',
     text: 'text-red-500'
   },
   prophecy: {
+    shadow: 'shadow-yellow-500',
     border: 'border-yellow-700',
     glow: 'text-shadow-yellow-700',
     bg: 'bg-gradient-to-r from-yellow-700/15 to-transparent',
     text: 'text-yellow-500'
   },
   secrecy: {
-    border: 'border-amber-700',
-    glow: 'text-shadow-amber-700',
-    bg: 'bg-gradient-to-r from-amber-700/15 to-transparent',
-    text: 'text-amber-500'
+    shadow: 'shadow-orange-500',
+    border: 'border-orange-700',
+    glow: 'text-shadow-orange-700',
+    bg: 'bg-gradient-to-r from-orange-700/15 to-transparent',
+    text: 'text-orange-500'
   },
   future: {
+    shadow: 'shadow-purple-500',
     border: 'border-purple-700',
     glow: 'text-shadow-purple-700',
     bg: 'bg-gradient-to-r from-purple-700/15 to-transparent',
@@ -106,7 +111,7 @@ export default function WorldLoreSection() {
                   if (el) sectionRefs.current.set(section.id, el);
                 }}
                 data-section-id={section.id}
-                className={`overflow-hidden transition-all duration-700 relative ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                className={`overflow-hidden rounded-2xl shadow-[0_0_5px_rgba(255,255,255,1)] ${colors.shadow} transition-all duration-700 relative ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                   }`}
                 style={{
                   transitionDelay: `${index * 100}ms`,
@@ -122,7 +127,7 @@ export default function WorldLoreSection() {
                 <div className="absolute inset-0 bg-black/50 -z-10" />
                 {/* Theme-specific colored overlay - only on hover */}
                 <div
-                  className={`absolute inset-0 ${colors.bg} -z-10 transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'
+                  className={`absolute inset-0 -z-10 transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'
                     }`}
                 />
                 {/* Accordion Header */}
@@ -163,7 +168,7 @@ export default function WorldLoreSection() {
 
                 {/* Accordion Content */}
                 <div
-                  className={`overflow-hidden transition-all duration-500 ${isExpanded ? 'max-h-[800px]' : 'max-h-0'
+                  className={`overflow-hidden backdrop-blur-[2px] bg-black/50 transition-all duration-500 ${isExpanded ? 'max-h-[800px]' : 'max-h-0'
                     }`}
                 >
                   <div className={`p-6 pt-0 border-t ${colors.border} border-opacity-20`}>

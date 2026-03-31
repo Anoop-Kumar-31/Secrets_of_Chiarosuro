@@ -47,6 +47,77 @@
   --radius: 0.5rem;
 }
 
+.hero-text {
+  position: relative;
+  /* An asymmetrical gradient (shimmer head and tail) so it flows flawlessly in one direction */
+  background: linear-gradient(
+    to right, 
+    #020b16 0%,     /* Deep void / Space between shimmers */
+    #1350a1 20%,
+    #7da5d8 30%,    /* Deep void */
+    #ffffff 50%,    /* Faint tail of the shimmer */
+    #7da5d8 70%,    /* Light blue body */
+    #1350a1 80%,    /* Brilliant white shimmer head */
+    #020b16 100%    /* Hard edge to reset seamlessly */
+  );
+  /* make same bg in red */
+  background: linear-gradient(
+    to right, 
+    #160b02 0%,     /* Deep void / Space between shimmers */
+    #a11313 30%,
+    #f53434 35%,    /* Deep void */
+    #ffdddd 50%,    /* Faint tail of the shimmer */
+    #f53434 65%,    /* Light blue body */
+    #a11313 70%,    /* Brilliant white shimmer head */
+    #160b02 100%    /* Hard edge to reset seamlessly */
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+  z-index: 1;
+  padding-bottom: 0.1em; /* Prevents shadow/descender clipping */
+  
+  /* Cinematic multi-layered shadow with an ethereal blue undertone */
+  filter: drop-shadow(0px 0px 0.5px rgb(47, 47, 47));
+  /* Added 'linear' so it travels continuously without slowing down */
+  animation: heroShimmer 10s linear infinite;
+}
+
+@keyframes heroShimmer {
+  0% {
+    /* Starts shifted entirely to the left */
+    background-position: 200% center;
+  }
+  100% {
+    /* Seamlessly slides to the right origin */
+    background-position: 0% center;
+  }
+}
+
+/* Mystic particle float — used by HeroSection rune/Sanskrit particles */
+@keyframes mysticFloat {
+  0%   { transform: translateY(0px) rotate(0deg);      opacity: 0;   }
+  6%   { opacity: 1; }
+  88%  { opacity: 0.7; }
+  100% { transform: translateY(-105vh) rotate(340deg);  opacity: 0;   }
+}
+
+/* ── Mobile: hide image column in hero, show bg art only ─── */
+@media (max-width: 767px) {
+  #hero [data-hero-art] {
+    left: 0 !important;
+    opacity: 0.25;
+  }
+  #hero [data-hero-content] {
+    max-width: 100% !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+}
+
+
 /* ============================================
    BASE STYLES
    ============================================ */
